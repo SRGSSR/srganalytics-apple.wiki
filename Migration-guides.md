@@ -28,7 +28,7 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 
 ## Server side migration to V2
 
-Commander Acts V5 SDKs (Apple and Android) now send a `JSON` payload to the new server V2, instead of `multipart/form-data` to previous server V1.
+Commander Acts V5 SDKs (Apple and Android) now send a `JSON` payload to the new server V2, instead of `multipart/form-data` to previous server V1. New defined objects and property names changed.
 
 ### What change for mapping server side (WIP)
 
@@ -40,7 +40,7 @@ Commander Acts V5 SDKs (Apple and Android) now send a `JSON` payload to the new 
 	- events: the name given my the product which sent.
 - No more `navigation_environment` and `media_embedding_environment` properties (`prod` and `preprod`). Check the `sourceKey` environment.
 - In page view events, use `page_type` instead of `content_title`.
-- Custom SRGSSR properties transfered don't change.
+- Custom SRGSSR property names transferred throw the SDK don't change.
 - `TC` properties have new names and are in the `context` object:
 	- V1: [Mobile Apps event specificity iOS](https://community.commandersact.com/tagcommander/getting-started/setup-guides/ios#step-1-defining-the-applications-tagging-plan) (same for [Android](https://community.commandersact.com/tagcommander/getting-started/setup-guides/android#step-1-defining-the-applications-tagging-plan)).
 	- V2: [Mobile App event specificity](https://doc.commandersact.com/developers/tracking/about-events/mobile-sdk-event-specificity#context-greater-than-device-greater-than-network).
