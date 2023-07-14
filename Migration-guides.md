@@ -20,13 +20,18 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 ### Breaking changes (WIP)
 
 - `SRGAnalyticsConfiguration`:
-	- 	Use a `sourceKey` (string): no more `container` (integer) and `environmentMode` (boolean).
+	-  Use a `sourceKey` (string): no more `container` (integer) and `environmentMode` (boolean).
 	-  Good practice: use two `sourceKey`s:
-		- one for debug (and nighty and beta) builds
+		- one for debug (and nighty and beta) builds.
 		- one for production builds.
 	-  Ask `sourceKey`s to ADI team if you would like custom source keys. Otherwise, use default ones (same for `iOS` and `tvOS`):
-		- iOS SDK - Debug: `39ae8f94-595c-4ca4-81f7-fb7748bd3f04`. 
-		- iOS SDK - Production: `1b30366c-9e8d-4720-8b12-4165f468f9ae`. 
+		- iOS SDK - Debug: `39ae8f94-595c-4ca4-81f7-fb7748bd3f04`.
+		- iOS SDK - Production: `1b30366c-9e8d-4720-8b12-4165f468f9ae`.
+- `SRGAnalyticsTracker`:
+	- No more "hidden event", just "event":
+		- call `trackEventWithName:` instead of `trackHiddenEventWithName:`.
+		- call `trackEventWithName:labels:` instead of `trackHiddenEventWithName:labels:`.
+		- Use `SRGAnalyticsEventLabels` objects instead of `SRGAnalyticsHiddenEventLabels`.
 
 ## Server side migration to V2
 
