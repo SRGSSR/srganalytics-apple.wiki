@@ -7,8 +7,8 @@ This page provides instructions for migration between major versions of SRGAnaly
 SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Commander Acts company.
 
 - Since 2016, [iOS V4 SDKs](https://github.com/CommandersAct/pods) was used client side. Server side,  [Commander Acts server V1](https://platform.commandersact.com/) was used.
-- Since November 2019, to support `tvOS`, [a fork of the V4 was created at SRGSSR](https://github.com/SRGSSR/tagcommander-src-apple) and was used.
-- In 2023, SRGSSR moves to a new major version: [iOS V5 SDKs](https://github.com/CommandersAct/iOSV5) are now used client side. Server side, [Commander Acts server V2](https://app.commandersact.com/) is now used.
+- Since November 2019, to support `tvOS`, [a fork of the V4 was created at SRGSSR](https://github.com/SRGSSR/tagcommander-src-apple) and SRGSSR distribution was used ([SRGSSR TCCore](https://github.com/SRGSSR/TCCore-xcframework-apple) and [SRGSSR TCSDK](https://github.com/SRGSSR/TCSDK-xcframework-apple)).
+- In 2023, SRGSSR moves to a new major version: [official iOS V5 SDKs](https://github.com/CommandersAct/iOSV5) are now used client side. Server side, [Commander Acts server V2](https://app.commandersact.com/) is now used.
 
 ## SRGAnalytics migration
 
