@@ -20,7 +20,8 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 ### Breaking changes (WIP)
 
 - `SRGAnalyticsConfiguration`:
-	-  Use a `sourceKey` (string): no more `container` (integer) and `environmentMode` (boolean).
+	- No more `container` (integer) and `environmentMode` (boolean), just `sourceKey` (string).
+ 		- call `initWithBusinessUnitIdentifier:sourceKey:siteName:` instead of `initWithBusinessUnitIdentifier:container:siteName:`.
 	-  Good practice: use two `sourceKey`s:
 		- one for debug (and nighty and beta) builds.
 		- one for production builds.
@@ -31,7 +32,8 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 	- No more "hidden event", just "event":
 		- call `trackEventWithName:` instead of `trackHiddenEventWithName:`.
 		- call `trackEventWithName:labels:` instead of `trackHiddenEventWithName:labels:`.
-		- Use `SRGAnalyticsEventLabels` objects instead of `SRGAnalyticsHiddenEventLabels`.
+- `SRGAnalyticsHiddenEventLabels`:
+	- Use `SRGAnalyticsEventLabels` class instead of `SRGAnalyticsHiddenEventLabels`.
 
 ## Server side migration to V2
 
