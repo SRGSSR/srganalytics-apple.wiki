@@ -22,7 +22,7 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 - `SRGAnalyticsConfiguration`:
 	- No more `container` (integer) and `environmentMode` (boolean), just `sourceKey` (string).
  		- call `initWithBusinessUnitIdentifier:sourceKey:siteName:` instead of `initWithBusinessUnitIdentifier:container:siteName:`.
-	-  Good practice: use two `sourceKey`s:
+	-  Good practice: use two `sourceKey` values:
 		- one for debug (and nighty and beta) builds.
 		- one for production builds.
 	-  Ask `sourceKey`s to ADI team if you would like custom source keys. Otherwise, use default ones (same for `iOS` and `tvOS`):
