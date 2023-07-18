@@ -48,7 +48,7 @@ Commander Acts V5 SDKs (Apple and Android) now send a `JSON` payload to the new 
 	- media events: `play`, `pause`, `seek`, `eof`, `stop`, `pos`, `uptime`, `segment`.
 	- events: the name given my the product which sent.
 - No more `navigation_environment` and `media_embedding_environment` properties (`prod` and `preprod`). Check the `sourceKey` environment.
-- In page view events, use `page_type` instead of `content_title`.
+- In page view events, use `page_name` property instead of `content_title` property.
 - Custom SRGSSR property names transferred throw the SDK don't change.
 - `TC` properties have new names and are in the `context` object:
 	- V1: [Mobile Apps event specificity iOS](https://community.commandersact.com/tagcommander/getting-started/setup-guides/ios#step-1-defining-the-applications-tagging-plan) (same for [Android](https://community.commandersact.com/tagcommander/getting-started/setup-guides/android#step-1-defining-the-applications-tagging-plan)).
