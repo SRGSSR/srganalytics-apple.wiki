@@ -58,7 +58,8 @@ Other **creations** and **transformations** server side from V1 (internal variab
 	
 ### Proposed filters (WIP)
 
-- page view: `event_name = "page_view"` ("is" comparaison).
-- media events: `event_name IN ("play", "pause", "seek", "eof", "stop", "pos", "uptime", "segment")` ("is" comparaison)
-	- SRGSSR usually adds `AND EXISTS(media_urn)` ("exists" comparaison) to have a unique id to group events from the same "visit session" / "install id".
-- events: `event_name !IN ("page_view", "play", "pause", "seek", "eof", "stop", "pos", "uptime", "segment")` ("isn't" comparaison).
+- page view: `event_name = "page_view"` ("is" UI comparaison).
+	- SRGSSR usually adds `AND EXISTS(page_unique_name)` ("exists" UI comparaison) to have a unique page name to identify the page from all other SRGSSR applications.
+- media events: `event_name IN ("play", "pause", "seek", "eof", "stop", "pos", "uptime", "segment")` ("is" UI comparaison).
+	- SRGSSR usually adds `AND EXISTS(media_urn)` ("exists" UI comparaison) to have a unique id to group media events from the same "visit session" / "install id".
+- events: `event_name !IN ("page_view", "play", "pause", "seek", "eof", "stop", "pos", "uptime", "segment")` ("isn't" UI comparaison).
