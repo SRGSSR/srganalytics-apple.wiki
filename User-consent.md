@@ -10,7 +10,7 @@ Sending user consent requires additional labels to be provided in each event sen
 
 1. Create a type conforming to the `SRGAnalyticsTrackerDataSource` or use an existing one (e.g. your application delegate directly).
 2. Implement its required method to return global labels to be sent with each comScore or Tag Commander event.
-3. Provide an instance of this data source, retained somewhere, when starting the tracker.
+3. Provide an instance of this data source when starting the tracker. The tracker only keeps a weak reference to its data source which must be retained somewhere else.
 
 You can provide user consent information in labels returned from `SRGAnalyticsTrackerDataSource`.
 
@@ -24,7 +24,11 @@ You must send a `cs_ucfr` label with the following possible values:
 | 1 | User has given consent |
 | Empty string | The user has not taken an action |
 
+Further official Mediapulse / comScore documentation is available from our [private Confluence wiki](https://confluence.srg.beecollaboration.com/pages/viewpage.action?pageId=44186760).
+
 ### Sending user consent to Tag Commander
+
+> 🚧 These specifications (field name and possibly value) are likely not final. Please check with the ADI team first.
 
 Tag Commander is only a tag management tool which is able to forward the data it receives to other services the user is free to accept or refuse. For this reason you must send a `consent_services` string to Tag Commander, containing the Usercentrics service identifiers for which the user has provided consent, separated by a comma.
 
@@ -44,6 +48,9 @@ Here is a sample implementatioon of the `SRGAnalyticsTrackerDataSource` protocol
     labels.customInfo = @{
         @"consent_services": @"service1,service2,service4"
     };
+    
+    // Add other global labels here.
+    
     return labels;
 }
 ```
