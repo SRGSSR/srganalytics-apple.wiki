@@ -14,7 +14,7 @@ Sending user consent requires additional labels to be provided in each event sen
 
 You can provide user consent information in labels returned from `SRGAnalyticsTrackerDataSource`.
 
-### Sending user consent to ComScore
+### Sending user consent to comScore
 
 You must send a `cs_ucfr` label with the following possible values:
 
