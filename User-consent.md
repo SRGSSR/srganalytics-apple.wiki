@@ -28,8 +28,6 @@ Further official Mediapulse / comScore documentation is available from our [priv
 
 ### Sending user consent to Tag Commander
 
-> 🚧 These specifications (field name and possibly value) are likely not final. Please check with the ADI team first.
-
 Tag Commander is only a tag management tool which is able to forward the data it receives to other services the user is free to accept or refuse. For this reason you must send a `consent_services` string to Tag Commander, containing the Usercentrics service identifiers for which the user has provided consent, separated by a comma.
 
 For example, if the user has given consent for services service1, service2, service4 but not service3, you must send `service1,service2,service4` in `consent_services`.
