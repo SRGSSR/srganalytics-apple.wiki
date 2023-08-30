@@ -32,6 +32,8 @@ Tag Commander is only a tag management tool which is able to forward the data it
 
 For example, if the user has given consent for services service1, service2, service4 but not service3, you must send `service1,service2,service4` in `consent_services`.
 
+Then for DPOs, on TagCommander server v1 (and mobile SDK v4), we recommend to follow the [Tag Commander documentation](https://community.commandersact.com/tagcommander/user-manual/serverside/consents) with this `consent_services` variable.
+
 ### Sample implementation
 
 Here is a sample implementatioon of the `SRGAnalyticsTrackerDataSource` protocol:
