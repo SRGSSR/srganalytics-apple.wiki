@@ -29,6 +29,11 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 		- iOS SDK - Debug: `39ae8f94-595c-4ca4-81f7-fb7748bd3f04`.
 		- iOS SDK - Production: `1b30366c-9e8d-4720-8b12-4165f468f9ae`.
 - `SRGAnalyticsTracker`:
+	- Page view type added and mandatory:
+		- call `trackPageViewWithTitle:type:levels:` instead of `trackPageViewWithTitle:levels:`.
+		- call `trackPageViewWithTitle:type:levels:labels:fromPushNotification:` instead of `trackPageViewWithTitle:levels:labels:fromPushNotification:`.
+		- call `uncheckedTrackPageViewWithTitle:type:levels:` instead of `uncheckedTrackPageViewWithTitle:levels:`.
+		- call `uncheckedTrackPageViewWithTitle:type:levels:labels:fromPushNotification:` instead of `uncheckedTrackPageViewWithTitle:levels:labels:fromPushNotification:`.
 	- No more "hidden event", just "event":
 		- call `trackEventWithName:` instead of `trackHiddenEventWithName:`.
 		- call `trackEventWithName:labels:` instead of `trackHiddenEventWithName:labels:`.
@@ -48,9 +53,11 @@ Commander Acts V5 SDKs (Apple and Android) now send a `JSON` payload to the new 
 	- media events: `play`, `pause`, `seek`, `eof`, `stop`, `pos`, `uptime`, `segment`.
 	- events: the name given my the product which sent.
 - No more `navigation_environment` and `media_embedding_environment` properties (`prod` and `preprod`). Check the `sourceKey` environment.
-- In page view events, use `page_name` property instead of `content_title` property.
+- In page view events (also named screenview in MAPP):
+	- use `page_name` property instead of `content_title` property.
+	- use `page_type` property instead of `content_page_type` property.
 - Custom SRGSSR property names transferred throw the SDK don't change.
-- `TC` properties have new names and are in the `context` object:
+- `TC` properties have new names and they are in the `context` object:
 	- V1: [Mobile Apps event specificity iOS](https://community.commandersact.com/tagcommander/getting-started/setup-guides/ios#step-1-defining-the-applications-tagging-plan) (same for [Android](https://community.commandersact.com/tagcommander/getting-started/setup-guides/android#step-1-defining-the-applications-tagging-plan)).
 	- V2: [Mobile App event specificity](https://doc.commandersact.com/developers/tracking/about-events/mobile-sdk-event-specificity#context-greater-than-device-greater-than-network).
 
