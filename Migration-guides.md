@@ -39,6 +39,8 @@ SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Command
 		- call `trackEventWithName:labels:` instead of `trackHiddenEventWithName:labels:`.
 - `SRGAnalyticsHiddenEventLabels`:
 	- Use `SRGAnalyticsEventLabels` class instead of `SRGAnalyticsHiddenEventLabels`.
+- `SRGAnalyticsViewTracking` protocol:
+	- `srg_pageViewType` get property method is now required, additionally to `srg_pageViewTitle` get property method. 
 
 ## Server side migration to V2
 
