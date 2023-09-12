@@ -1,46 +1,44 @@
-This page provides instructions for migration between major versions of SRGAnalytics.
+This page provides instructions for migration between major versions of SRG Analytics.
 
 # Migration to version 9
 
-## Commander Acts V5 context
+Version 9 of the SDK, required to support the modern Commanders Act platform, requires some migration work detailed below.
 
-SRGSSR's data analysts use a tagging tool, named Tag Commander, from the Commander Acts company.
+## History
 
-- Since 2016, [iOS V4 SDKs](https://github.com/CommandersAct/pods) was used client side. Server side,  [Commander Acts server V1](https://platform.commandersact.com/) was used.
-- Since November 2019, to support `tvOS`, [a fork of the V4 was created at SRGSSR](https://github.com/SRGSSR/tagcommander-src-apple) and SRGSSR distribution was used ([SRGSSR TCCore](https://github.com/SRGSSR/TCCore-xcframework-apple) and [SRGSSR TCSDK](https://github.com/SRGSSR/TCSDK-xcframework-apple)).
-- In 2023, SRGSSR moves to a new major version: [official iOS V5 SDKs](https://github.com/CommandersAct/iOSV5) are now used client side. Server side, [Commander Acts server V2](https://app.commandersact.com/) is now used.
+The SRG SSR uses the tagging tool from Commanders Act:
 
-## SRGAnalytics migration
+- Since 2016 the [iOS V4 SDK](https://github.com/CommandersAct/pods) was used client side. [Commander Acts server V1](https://platform.commandersact.com/) was used server side.
+- Since November 2019 [a fork of SDK V4 was created at SRG SSR](https://github.com/SRGSSR/tagcommander-src-apple) to support tvOS and corresponding binaries were hosted on the SRG SSR GitHub ([TCCore](https://github.com/SRGSSR/TCCore-xcframework-apple) and [TCSDK](https://github.com/SRGSSR/TCSDK-xcframework-apple)).
+- In 2023 SRG SSR had to move to a new major version 5 of the [iOS SDK](https://github.com/CommandersAct/iOSV5). The corresponding [Commander Acts server V2](https://app.commandersact.com/) is now used.
 
-### Update to new major version (WIP)
+## Migration instructions
 
-- Update the library to branch `feature/62-update-to-tag-commander-v5`.
-- If using [SRGLetterbox](https://github.com/SRGSSR/srgletterbox-apple), update the player library to `feature/283-update-to-commanders-act-version-5`.
+### SDK update
 
-### Breaking changes (WIP)
+- Update the SRG Analytics SDK to version 9.0.0 or above.
+- If you are using [SRG Letterbox](https://github.com/SRGSSR/srgletterbox-apple) update the library to version 9.2.0 or above.
 
-- `SRGAnalyticsConfiguration`:
-	- No more `container` (integer) and `environmentMode` (boolean), just `sourceKey` (string).
- 		- call `initWithBusinessUnitIdentifier:sourceKey:siteName:` instead of `initWithBusinessUnitIdentifier:container:siteName:`.
-	-  Good practice: use two `sourceKey` values:
-		- one for debug (and nighty and beta) builds.
-		- one for production builds.
-	-  Ask `sourceKey`s to ADI team if you would like custom source keys. Otherwise, use default ones (same for `iOS` and `tvOS`):
-		- iOS SDK - Debug: `39ae8f94-595c-4ca4-81f7-fb7748bd3f04`.
-		- iOS SDK - Production: `1b30366c-9e8d-4720-8b12-4165f468f9ae`.
-- `SRGAnalyticsTracker`:
-	- Page view type added and mandatory:
-		- call `trackPageViewWithTitle:type:levels:` instead of `trackPageViewWithTitle:levels:`.
-		- call `trackPageViewWithTitle:type:levels:labels:fromPushNotification:` instead of `trackPageViewWithTitle:levels:labels:fromPushNotification:`.
-		- call `uncheckedTrackPageViewWithTitle:type:levels:` instead of `uncheckedTrackPageViewWithTitle:levels:`.
-		- call `uncheckedTrackPageViewWithTitle:type:levels:labels:fromPushNotification:` instead of `uncheckedTrackPageViewWithTitle:levels:labels:fromPushNotification:`.
-	- No more "hidden event", just "event":
-		- call `trackEventWithName:` instead of `trackHiddenEventWithName:`.
-		- call `trackEventWithName:labels:` instead of `trackHiddenEventWithName:labels:`.
-- `SRGAnalyticsHiddenEventLabels`:
-	- Use `SRGAnalyticsEventLabels` class instead of `SRGAnalyticsHiddenEventLabels`.
-- `SRGAnalyticsViewTracking` protocol:
-	- `srg_pageViewType` get property method is now required, additionally to `srg_pageViewTitle` get property method. 
+### Breaking changes
+
+- `SRGAnalyticsConfiguration`: The `container` (integer) and `environmentMode` (Boolean) parameters have been replaced with a single `sourceKey` (string):
+ 	- Call `initWithBusinessUnitIdentifier:sourceKey:siteName:` instead of `initWithBusinessUnitIdentifier:container:siteName:`.
+	- As a good practice you should use two `sourceKey` values:
+		- One for debug, nighty and beta builds.
+		- One for production builds.
+	- You can request custom `sourceKey`s from the GD ADI team if needed, otherwise you should use the following standard keys (identical for `iOS` and `tvOS`):
+		- Debug: `39ae8f94-595c-4ca4-81f7-fb7748bd3f04`.
+		- Production: `1b30366c-9e8d-4720-8b12-4165f468f9ae`.
+- A mandatory type must be provided for page views:
+	- Call `trackPageViewWithTitle:type:levels:` instead of `trackPageViewWithTitle:levels:`.
+	- Call `trackPageViewWithTitle:type:levels:labels:fromPushNotification:` instead of `trackPageViewWithTitle:levels:labels:fromPushNotification:`.
+	- Call `uncheckedTrackPageViewWithTitle:type:levels:` instead of `uncheckedTrackPageViewWithTitle:levels:`.
+	- Call `uncheckedTrackPageViewWithTitle:type:levels:labels:fromPushNotification:` instead of `uncheckedTrackPageViewWithTitle:levels:labels:fromPushNotification:`.
+	- A corresponding mandatory `srg_pageViewType` property has been added to the `SRGAnalyticsViewTracking` protocol.
+- `SRGAnalyticsTracker`: _Hidden events_ are now simply called _Events_, thus:
+	- Call `trackEventWithName:` instead of `trackHiddenEventWithName:`.
+	- Call `trackEventWithName:labels:` instead of `trackHiddenEventWithName:labels:`.
+	- Use `SRGAnalyticsEventLabels` instead of `SRGAnalyticsHiddenEventLabels`.
 
 ## Server side migration to V2
 
