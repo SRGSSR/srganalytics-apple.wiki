@@ -4,6 +4,8 @@ This page provides instructions for migration between major versions of SRG Anal
 
 Version 9 of the SDK, required to support the modern Commanders Act platform, requires some migration work detailed below.
 
+> ⚠️ Please contact the GD ADI team to validate implementation for your application before submission to the App Store.
+
 ## History
 
 The SRG SSR uses the tagging tool from Commanders Act:
