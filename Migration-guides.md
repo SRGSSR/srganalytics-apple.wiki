@@ -2,7 +2,7 @@ This page provides instructions for migration between major versions of SRG Anal
 
 # Migration to version 9
 
-Version 9 of the SDK, required to support the modern Commanders Act platform, requires some migration work detailed below.
+Version 9 of the SDK, required to support the modern Commanders Act platform, requires some migration work detailed below. We recommend to only use version 9.1.0 and more.
 
 > ⚠️ Please contact the GD ADI team to validate implementation for your application before submission to the App Store.
 
@@ -18,8 +18,8 @@ The SRG SSR uses the tagging tool from Commanders Act:
 
 ### SDK update
 
-- Update the SRG Analytics SDK to version 9.0.0 or above.
-- If you are using [SRG Letterbox](https://github.com/SRGSSR/srgletterbox-apple) update the library to version 9.2.0 or above.
+- Update the SRG Analytics SDK to version 9.1.0 or above.
+- If you are using [SRG Letterbox](https://github.com/SRGSSR/srgletterbox-apple) update the library to version 9.3.0 or above.
 
 ### Breaking changes
 
